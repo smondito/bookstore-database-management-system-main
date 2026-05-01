@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% set title = "Orders - Bookstore DBMS" %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Orders</h1>
+    <p class="muted">Orders joined with customers and payments. Add orders, update status, delete cancelled orders.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="h2">Add order</h2>
+    <form class="grid-4" method="post" action="{{ url_for('add_order') }}">
+      <div class="field">
+        <label for="customer_id">Customer</label>
+        <select id="customer_id" name="customer_id" required>
+          <option value="" disabled selected>Select customer</option>
+          {% for c in customers %}
+            <option value="{{ c.customer_id }}">{{ c.name }} (ID {{ c.customer_id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="book_id">Book</label>
+        <select id="book_id" name="book_id" required>
+          <option value="" disabled selected>Select book</option>
+          {% for b in books %}
+            <option value="{{ b.book_id }}">{{ b.title }} — ${{ "%.2f"|format(b.price) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="qty">Quantity</label>
+        <input id="qty" name="qty" type="number" min="1" step="1" value="1" required />
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Add</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Order date</th>
+            <th>Status</th>
+            <th class="right">Payment amount</th>
+            <th>Payment method</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+            <tr>
+              <td>{{ o.order_id }}</td>
+              <td>{{ o.customer_name }}</td>
+              <td>{{ o.order_date }}</td>
+              <td>
+                <form class="inline" method="post" action="{{ url_for('update_order_status', order_id=o.order_id) }}">
+                  <select name="status">
+                    {% for s in allowed_statuses %}
+                      <option value="{{ s }}" {% if o.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="btn btn-small" type="submit">Update</button>
+                </form>
+              </td>
+              <td class="right">
+                {% if o.payment_amount is not none %}
+                  ${{ "%.2f"|format(o.payment_amount) }}
+                {% else %}
+                  <span class="muted">—</span>
+                {% endif %}
+              </td>
+              <td>{{ o.payment_method or "—" }}</td>
+              <td class="right">
+                <form class="inline" method="post" action="{{ url_for('delete_order', order_id=o.order_id) }}">
+                  <button class="btn btn-danger btn-small" type="submit" {% if o.status != 'cancelled' %}disabled{% endif %}>
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="7" class="muted">No orders found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Delete is only enabled when status is <b>cancelled</b>.</p>
+  </section>
+{% endblock %}

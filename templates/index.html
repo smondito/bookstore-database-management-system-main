@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set title = "Dashboard - Bookstore DBMS" %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Dashboard</h1>
+    <p class="muted">Quick counts from your Phase 2 tables.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-k">Total books</div>
+      <div class="card-v">{{ stats.books }}</div>
+      <a class="card-link" href="{{ url_for('books') }}">View books →</a>
+    </div>
+    <div class="card">
+      <div class="card-k">Total customers</div>
+      <div class="card-v">{{ stats.customers }}</div>
+      <a class="card-link" href="{{ url_for('customers') }}">View customers →</a>
+    </div>
+    <div class="card">
+      <div class="card-k">Total orders</div>
+      <div class="card-v">{{ stats.orders }}</div>
+      <a class="card-link" href="{{ url_for('orders') }}">View orders →</a>
+    </div>
+    <div class="card">
+      <div class="card-k">Total payments</div>
+      <div class="card-v">{{ stats.payments }}</div>
+      <a class="card-link" href="{{ url_for('payments') }}">View payments →</a>
+    </div>
+  </div>
+{% endblock %}

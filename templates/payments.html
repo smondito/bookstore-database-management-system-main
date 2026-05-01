@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set title = "Payments - Bookstore DBMS" %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Payments</h1>
+    <p class="muted">Payments joined to orders and customers.</p>
+  </div>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Payment ID</th>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th class="right">Amount</th>
+            <th>Method</th>
+            <th>Paid at</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in payments %}
+            <tr>
+              <td>{{ p.payment_id }}</td>
+              <td>{{ p.order_id }}</td>
+              <td>{{ p.customer_name }}</td>
+              <td class="right">${{ "%.2f"|format(p.amount) }}</td>
+              <td>{{ p.method or "" }}</td>
+              <td>{{ p.paid_at or "—" }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="muted">No payments found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

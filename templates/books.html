@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set title = "Books - Bookstore DBMS" %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Books</h1>
+    <p class="muted">Books joined with authors and publishers.</p>
+  </div>
+
+  <section class="panel">
+    <form class="row" method="get" action="{{ url_for('books') }}">
+      <div class="field grow">
+        <label for="q">Search (title or author)</label>
+        <input id="q" name="q" value="{{ q }}" placeholder="e.g. Orwell, Harry Potter" />
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-secondary" href="{{ url_for('books') }}">Clear</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Book ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Publisher</th>
+            <th class="right">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in books %}
+            <tr>
+              <td>{{ b.book_id }}</td>
+              <td>{{ b.title }}</td>
+              <td>{{ b.author_name }}</td>
+              <td>{{ b.publisher_name }}</td>
+              <td class="right">${{ "%.2f"|format(b.price) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5" class="muted">No books found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
